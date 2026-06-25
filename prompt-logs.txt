@@ -1,0 +1,39 @@
+# Project: Razorpay Reimbursement System - Prompt Logs
+
+This document serves as a record of the incremental development of the backend system using AI pair programming.
+
+## 🛠 Project Lifecycle
+
+### Initial Setup (Steps 0-2)
+- Initialized Node.js project with `express`, `bcryptjs`, `cookie-parser`, `jsonwebtoken`, and `pg`.
+- Configured environment variables and hardcoded Port 7002 as the server entry point.
+- Established a clean directory structure following MVC patterns.
+
+### Database Architecture (Steps 3-5)
+- **Design Decision**: Chose UUIDs for primary keys for better distributed system compatibility.
+- **Conflict Avoidance**: Prefixed all tables with `app_` (e.g., `app_users`) to prevent collisions with Supabase internal auth system.
+- **Migration & Seeding**: Built automated scripts for table creation and seeded the root CFO account.
+
+### Shared Utilities & Data Models (Steps 6-9)
+- Developed secure password hashing and JWT signing/verification utilities.
+- Created abstraction layer for database queries in models (`userModel`, `reimbursementModel`, etc.).
+- Implemented `ON CONFLICT` logic for employee-manager mapping to enforce the 1-to-1 reporting rule.
+
+### Business Logic & Services (Step 10)
+- **Centralized Approval Engine**: Built `reimbursementService.js` to manage the complex transition of states (RM PENDING -> RM APPROVED -> APE APPROVED -> FINAL APPROVED).
+
+### Middleware & Security (Steps 11-12)
+- Implemented cookie-based JWT authentication.
+- Developed a reusable RBAC (Role-Based Access Control) middleware to gate endpoints based on specific role sets.
+
+### Controllers & Routing (Steps 13-18)
+- Created modular controllers for Onboarding, Role Management, Employee Hierarchy, and Reimbursement workflows.
+- Wired all endpoints using Express Routers under the mandated `/rest` prefix.
+
+### Application Assembly (Steps 19-20)
+- Configured the main Express app with necessary security and parsing middlewares.
+- Finalized the server entry point with strict port binding to 7002.
+
+### Documentation (Steps 21-22)
+- Generated `README.md` for deployment guidance.
+- Maintained this `prompt-logs.txt` as a required audit trail for the development process.
